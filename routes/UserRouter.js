@@ -4,8 +4,16 @@ const User = require("../db/userModel");
 const router = express.Router();
 
 
-router.post("/", async (request, response) => {
-  
+router.delete("/:id", async (request, response) => {
+  try {
+    const user = await User.findByIdAndDelete(request.params.id);
+    if (!user) {
+      return response.status(404).json({ message: "Khong tim thay user" });
+    }
+    response.status(200).json({ message: "Xoa thanh cong" });
+  } catch (error) {
+    response.status(500).json({ message: error.message });
+  }
 });
 
 router.get("/list", async (request, response) => {
